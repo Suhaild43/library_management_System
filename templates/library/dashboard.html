@@ -1,0 +1,10 @@
+{% extends "library/base.html" %}{% block content %}
+<h2>Welcome, {{ user.username }}!</h2><p class="text-muted">Your library dashboard</p>
+<div class="row g-3 my-2">
+<div class="col-md-4"><div class="stat-card"><h3>{{ book_count }}</h3><p>Total book titles</p></div></div>
+<div class="col-md-4"><div class="stat-card"><h3>{{ available_count }}</h3><p>Titles available</p></div></div>
+<div class="col-md-4"><div class="stat-card"><h3>{{ active_loans }}</h3><p>Your active loans</p></div></div>
+</div>
+<h4 class="mt-4">Recent loans</h4>
+{% for loan in recent_loans %}<div class="list-group-item border rounded p-3 mb-2">{{ loan.book.title }} — {{ loan.get_status_display }} <span class="text-muted float-end">Due: {{ loan.due_on }}</span></div>{% empty %}<p>You have no loans yet. <a href="{% url 'book_list' %}">Browse books</a>.</p>{% endfor %}
+{% endblock %}

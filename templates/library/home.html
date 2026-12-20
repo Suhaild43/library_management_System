@@ -1,0 +1,11 @@
+{% extends "library/base.html" %}
+{% block title %}Welcome | BookNest{% endblock %}
+{% block content %}
+<section class="hero p-5 rounded-4 mb-4">
+  <h1 class="display-5 fw-bold">Your library, made simple.</h1>
+  <p class="lead">Discover books, borrow what you love, and keep track of your reading.</p>
+  <a class="btn btn-primary btn-lg" href="{% url 'book_list' %}">Explore Books</a>
+  {% if not user.is_authenticated %}<a class="btn btn-outline-light btn-lg ms-2" href="{% url 'register' %}">Create Account</a>{% endif %}
+</section>
+<div class="row g-3"><div class="col-md-4"><div class="card p-3"><h3>{{ book_count }}</h3><p class="mb-0">Books in catalogue</p></div></div><div class="col-md-4"><div class="card p-3"><h3>14 days</h3><p class="mb-0">Standard loan period</p></div></div><div class="col-md-4"><div class="card p-3"><h3>₹5/day</h3><p class="mb-0">Late return fine</p></div></div></div>
+{% endblock %}

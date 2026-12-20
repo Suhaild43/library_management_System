@@ -1,0 +1,4 @@
+{% extends "library/base.html" %}{% block content %}
+<div class="card p-4"><span class="badge text-bg-secondary align-self-start">{{ book.category }}</span><h2 class="mt-3">{{ book.title }}</h2><h5 class="text-muted">By {{ book.author }}</h5><p>{{ book.description|default:"No description available." }}</p><p>ISBN: {{ book.isbn }}</p><p>Available copies: {{ book.available_copies }} / {{ book.total_copies }}</p>
+{% if user.is_authenticated %}<form method="post" action="{% url 'borrow_book' book.id %}">{% csrf_token %}<button class="btn btn-primary" {% if book.available_copies < 1 %}disabled{% endif %}>Borrow this book</button></form>{% else %}<a class="btn btn-primary" href="{% url 'login' %}">Login to borrow</a>{% endif %}
+</div>{% endblock %}

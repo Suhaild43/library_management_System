@@ -1,0 +1,9 @@
+body { background: #f5f7fb; }
+.hero { background: linear-gradient(120deg, #173b68, #3976a8); color: white; }
+.card, .stat-card, .form-card { border: 0; border-radius: 14px; box-shadow: 0 5px 20px rgba(20,40,70,.07); background: white; }
+.stat-card { padding: 22px; }
+.stat-card h3 { font-size: 2rem; color: #245c91; }
+.stat-card p { margin: 0; color: #687789; }
+.form-card { max-width: 520px; margin: 20px auto; padding: 28px; }
+.form-card input { display: block; width: 100%; padding: 9px; border: 1px solid #ced4da; border-radius: 7px; }
+.form-card ul { color: #687789; font-size: .9rem; }
